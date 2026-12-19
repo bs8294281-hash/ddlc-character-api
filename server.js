@@ -77,7 +77,7 @@ app.post("/chat", limiter, async (req, res) => {
         for (const msg of messages) {
             if (
                 !msg ||
-                !["user", "assistant"].includes(msg.role) ||
+                !["system", "user", "assistant"].includes(msg.role) ||
                 typeof msg.content !== "string" ||
                 msg.content.length > 6000
             ) {
