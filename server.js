@@ -19,7 +19,6 @@ const characters = {
     monika
 };
 
-const API_KEY = process.env.OPENROUTER_API_KEY;
 const MOD_TOKEN = process.env.MOD_API_TOKEN;
 
 const limiter = rateLimit({
@@ -37,12 +36,13 @@ app.get("/", (req, res) => {
 
 app.post("/chat", limiter, async (req, res) => {
     try {
-        if (!API_KEY || !MOD_TOKEN) {
+        if (!MOD_TOKEN) {
             return res.status(500).json({
                 error: "Server configuration missing"
             });
         }
 
+        // Проверка токена мода
         const token = req.get("x-mod-token") || "";
         const a = Buffer.from(token);
         const b = Buffer.from(MOD_TOKEN);
@@ -53,6 +53,19 @@ app.post("/chat", limiter, async (req, res) => {
         ) {
             return res.status(401).json({
                 error: "Unauthorized"
+            });
+        }
+
+        // Индивидуальный ключ игрока
+        const playerApiKey = req.get("x-openrouter-key") || "";
+
+        if (
+            playerApiKey.length < 20 ||
+            playerApiKey.length > 512 ||
+            /[\r\n]/.test(playerApiKey)
+        ) {
+            return res.status(401).json({
+                error: "Invalid OpenRouter API key"
             });
         }
 
@@ -92,7 +105,7 @@ app.post("/chat", limiter, async (req, res) => {
             {
                 method: "POST",
                 headers: {
-                    "Authorization": `Bearer ${API_KEY}`,
+                    "Authorization": `Bearer ${playerApiKey}`,
                     "Content-Type": "application/json",
                     "X-OpenRouter-Title": "DDLC Character API"
                 },
@@ -116,7 +129,8 @@ app.post("/chat", limiter, async (req, res) => {
         return res.status(response.status).json(data);
 
     } catch (error) {
-        console.error("API error:", error);
+        // Не записываем API-ключи в логи
+        console.error("API error:", error.name);
 
         return res.status(500).json({
             error: "Internal server error"
