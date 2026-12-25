@@ -92,7 +92,7 @@ app.post("/chat", limiter, async (req, res) => {
                 !msg ||
                 !["system", "user", "assistant"].includes(msg.role) ||
                 typeof msg.content !== "string" ||
-                msg.content.length > 6000
+                msg.content.length > 100000
             ) {
                 return res.status(400).json({
                     error: "Invalid message format"
