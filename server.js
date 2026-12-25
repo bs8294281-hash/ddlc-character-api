@@ -80,7 +80,7 @@ app.post("/chat", limiter, async (req, res) => {
         if (
             !Array.isArray(messages) ||
             messages.length < 1 ||
-            messages.length > 12
+            messages.length > 45
         ) {
             return res.status(400).json({
                 error: "Invalid messages"
