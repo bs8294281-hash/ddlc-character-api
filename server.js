@@ -110,7 +110,7 @@ app.post("/chat", limiter, async (req, res) => {
                     "X-OpenRouter-Title": "DDLC Character API"
                 },
                 body: JSON.stringify({
-                    model: "nvidia/nemotron-3.5-super-vl:free" ,
+                    model: "anthropic/claude-sonnet-5.6" ,
                     max_tokens: 500,
                     messages: [
                         {
