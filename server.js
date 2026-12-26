@@ -110,7 +110,7 @@ app.post("/chat", limiter, async (req, res) => {
                     "X-OpenRouter-Title": "DDLC Character API"
                 },
                 body: JSON.stringify({
-                    model: "openrouter/free" ,
+                    model: "openai/gpt-4o-mini" ,
                     max_tokens: 500,
                     messages: [
                         {
