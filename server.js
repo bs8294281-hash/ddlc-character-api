@@ -110,7 +110,7 @@ app.post("/chat", limiter, async (req, res) => {
                     "X-OpenRouter-Title": "DDLC Character API"
                 },
                 body: JSON.stringify({
-                    model: "meta/muse-ember-1.1:free" ,
+                    model: "openrouter/free" ,
                     max_tokens: 500,
                     messages: [
                         {
